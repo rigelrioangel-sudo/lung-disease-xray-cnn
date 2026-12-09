@@ -1,0 +1,16 @@
+[theme]
+base = "light"
+primaryColor = "#0E7490"              # calm teal
+backgroundColor = "#F6F9FB"
+secondaryBackgroundColor = "#E6F0F4"  # sidebar / widgets
+textColor = "#1E293B"
+font = "sans serif"
+
+[server]
+maxUploadSize = 10                    # MB
+
+[client]
+toolbarMode = "viewer"                # hide developer menu (Deploy, etc.) for visitors
+
+[browser]
+gatherUsageStats = false

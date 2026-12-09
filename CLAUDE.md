@@ -14,7 +14,13 @@ App warns if lung mask covers <10% or >60% of the image.
 - `config.yaml` — every path / hyper-parameter / threshold. Class order = folder order in `classes`.
 - `dataset.py` (split → `data/splits.csv`, relative paths, seed 42; deterministic, identical locally and on Kaggle),
   `model.py`, `train.py`, `evaluate.py`, `gradcam.py` (`Explainer`), `colorize.py` (`LungSegmenter`, `colorize`,
-  `analyze` = full pipeline; `__main__` writes sample panels), `app.py` (Streamlit).
+  `analyze` = full pipeline; `__main__` writes sample panels), `app.py` (Streamlit, EN/AR).
+- `app.py`: UI strings in dict `T` (en/ar); Arabic HTML blocks wrapped in `.rtl`. Models cached with
+  `st.cache_resource`, per-image results with `st.cache_data` (language switch doesn't re-run models).
+  URL params `?sample=<key>&lang=en|ar`. Sample buttons read raw X-rays from `samples/` (NOT `results/examples/`,
+  which are composite panels for the README).
+- `disease_info.py`: EN/AR explanations per class + `SOURCES`. Educational only — never add treatment/medication advice.
+- `.streamlit/config.toml`: teal theme, `toolbarMode = "viewer"`. README screenshots in `docs/screenshots/`.
 - `kaggle_train.ipynb` is **generated** by `python make_notebook.py` (embeds dataset/model/train/evaluate.py +
   config.yaml). Re-run it after editing any of those files.
 

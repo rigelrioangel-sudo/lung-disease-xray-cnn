@@ -12,6 +12,22 @@ It combines a fine-tuned **DenseNet121** classifier (as in CheXNet), **Grad-CAM*
 > ⚠️ **Not a medical diagnosis.** This is an educational research project. Its output must not be used for
 > clinical decisions — always consult a qualified physician.
 
+## The app
+
+| Desktop (English) | Desktop (Arabic, right-to-left) | Mobile |
+|---|---|---|
+| ![App in English](docs/screenshots/app_english.png) | ![App in Arabic](docs/screenshots/app_arabic.png) | ![App on mobile](docs/screenshots/app_mobile.png) |
+
+- Upload an X-ray **or try one of four sample images** from the test set — no X-ray needed.
+- Result card with the predicted class, its probability and a confidence badge, plus probability bars for all four
+  classes.
+- Original and colour-coded X-ray side by side, with a legend and the share of lung area in each colour.
+- A short, plain-language explanation of the predicted condition — what it is, how it typically looks on a chest
+  X-ray, common symptoms and when to see a doctor (no treatment advice), with sources (WHO, CDC, MedlinePlus,
+  Radiopaedia).
+- **English / العربية** language toggle with proper right-to-left layout; works on phones.
+- Link straight to a result: `?sample=covid|viral_pneumonia|lung_opacity|normal` and `&lang=en|ar`.
+
 ## Examples
 
 | COVID-19 | Lung Opacity |
@@ -60,9 +76,8 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Open http://localhost:8501 and upload a frontal chest X-ray (PNG/JPG). The first run downloads the lung
-segmentation weights (TorchXRayVision) automatically. The app shows the predicted class, the probability of every
-class, and the original image next to the coloured lung map.
+Open http://localhost:8501 and upload a frontal chest X-ray (PNG/JPG), or click one of the sample images. The
+first run downloads the lung segmentation weights (TorchXRayVision) automatically.
 
 ## How it works
 
@@ -103,7 +118,10 @@ Dataset: [COVID-19 Radiography Database](https://www.kaggle.com/datasets/tawsifu
 
 | File | Purpose |
 |---|---|
-| `app.py` | Streamlit web app |
+| `app.py` | Streamlit web app (English / Arabic) |
+| `disease_info.py` | plain-language disease explanations (EN/AR) and their sources |
+| `.streamlit/config.toml` | app theme |
+| `samples/` | four raw test-set X-rays used by the "try a sample" buttons |
 | `config.yaml` | paths, hyper-parameters and colour thresholds |
 | `dataset.py` | data split, augmentation, class weights |
 | `model.py` | DenseNet121 model and checkpoint loading |
