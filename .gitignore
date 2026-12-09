@@ -1,0 +1,24 @@
+# Secrets — never commit
+kaggle.json
+**/kaggle.json
+.kaggle/
+
+.env
+*.pem
+
+# Data & large artifacts
+data/
+checkpoints/*.pth
+# the trained model (~28 MB) IS committed so the app runs right after cloning
+!checkpoints/best_model.pth
+# regenerate with: python colorize.py --per-class 3
+results/samples/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Demo images (copied from the dataset, not committed)
+demo_images/
