@@ -70,8 +70,7 @@ python -m venv .venv
 # Windows:   .venv\Scripts\activate
 # Linux/Mac: source .venv/bin/activate
 
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu   # CPU is enough for the app
-pip install -r requirements.txt
+pip install -r requirements.txt      # CPU-only PyTorch: enough for the app
 
 streamlit run app.py
 ```
@@ -105,8 +104,10 @@ Dataset: [COVID-19 Radiography Database](https://www.kaggle.com/datasets/tawsifu
 
 - **Kaggle (free GPU, recommended):** import `kaggle_train.ipynb`, follow the instructions in its first cell
   (GPU T4 + Internet on), *Run All*, then download `best_model.pth` into `checkpoints/`.
-- **Locally:** put a Kaggle API token at `~/.kaggle/kaggle.json` (never commit it), then
+- **Locally:** install the CUDA build of PyTorch for your GPU (https://pytorch.org), put a Kaggle API token at
+  `~/.kaggle/kaggle.json` (never commit it), then
   ```bash
+  pip install kaggle
   kaggle datasets download -d tawsifurrahman/covid19-radiography-database -p data --unzip
   python dataset.py        # stratified split -> data/splits.csv
   python train.py          # needs a GPU for reasonable speed

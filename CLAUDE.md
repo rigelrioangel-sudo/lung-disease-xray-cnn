@@ -20,6 +20,10 @@ App warns if lung mask covers <10% or >60% of the image.
   URL params `?sample=<key>&lang=en|ar`. Sample buttons read raw X-rays from `samples/` (NOT `results/examples/`,
   which are composite panels for the README).
 - `disease_info.py`: EN/AR explanations per class + `SOURCES`. Educational only — never add treatment/medication advice.
+- Hosting: **Streamlit Community Cloud** from the GitHub repo (Hugging Face needs PRO for Python Spaces).
+  `requirements.txt` pins CPU torch via `--find-links` to the PyTorch wheel pages — NOT `--extra-index-url`, which
+  breaks uv (Streamlit Cloud's installer) because that index also hosts old numpy/tqdm. Check with
+  `uv pip compile requirements.txt --python-version 3.12 --python-platform x86_64-manylinux_2_28`.
 - `.streamlit/config.toml`: teal theme, `toolbarMode = "viewer"`. README screenshots in `docs/screenshots/`.
 - `kaggle_train.ipynb` is **generated** by `python make_notebook.py` (embeds dataset/model/train/evaluate.py +
   config.yaml). Re-run it after editing any of those files.
